@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuanLyTienNuoc.DAL\QuanLyTienNuoc.DAL.csproj" />
+    <ProjectReference Include="..\QuanLyTienNuoc.DTO\QuanLyTienNuoc.DTO.csproj" />
+  </ItemGroup>
+
+</Project>
