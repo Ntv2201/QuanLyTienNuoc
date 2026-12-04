@@ -16,4 +16,10 @@ public class BaoCaoBLL
     }
 
     public List<int> LayDanhSachNam() => _baoCaoDal.LayDanhSachNamCoDuLieu();
+
+    public TongQuanHeThongDTO LayTongQuanDashboard()
+    {
+        int? maNVGhi = UserSession.IsGhiChiSo ? UserSession.MaND : null;
+        return _baoCaoDal.LayTongQuanDashboard(maNVGhi);
+    }
 }

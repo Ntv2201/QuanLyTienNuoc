@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
@@ -141,4 +142,91 @@ public static class UiHelper
 
     public static bool Confirm(string question, string title = "Xác nhận") =>
         MessageBox.Show(question, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+
+    /// <summary>
+    /// Bật DoubleBuffered cho Panel vẽ đồ họa GDI+ (Biểu đồ cột / thẻ KPI) để không bị nháy khi co giãn
+    /// </summary>
+    public static void EnableDoubleBuffer(Control ctrl)
+    {
+        typeof(Control).InvokeMember(
+            "DoubleBuffered",
+            BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.SetProperty,
+            null,
+            ctrl,
+            [true]);
+    }
+
+    /// <summary>
+    /// Xuất dữ liệu từ DataGridView ra file CSV chuẩn UTF-8 BOM (mở trực tiếp bằng Microsoft Excel không lỗi tiếng Việt)
+    /// </summary>
+    public static void ExportDataGridViewToCsv(DataGridView dgv, string suggestedPrefix)
+    {
+        if (dgv.Rows.Count == 0)
+        {
+            ShowWarning("Không có dữ liệu trên bảng để xuất ra Excel (.csv).");
+            return;
+        }
+
+        using var sfd = new SaveFileDialog
+        {
+            Title = "Xuất dữ liệu ra file Excel (.csv chuẩn UTF-8)",
+            Filter = "Excel CSV UTF-8 (*.csv)|*.csv",
+            FileName = $"{suggestedPrefix}_{DateTime.Now:yyyyMMdd_HHmm}.csv"
+        };
+
+        if (sfd.ShowDialog() != DialogResult.OK)
+            return;
+
+        try
+        {
+            var visibleCols = dgv.Columns.Cast<DataGridViewColumn>()
+                .Where(c => c.Visible)
+                .OrderBy(c => c.DisplayIndex)
+                .ToList();
+
+            var sb = new StringBuilder();
+
+            // Dòng tiêu đề cột
+            sb.AppendLine(string.Join(",", visibleCols.Select(c => EscapeCsv(c.HeaderText))));
+
+            // Từng dòng dữ liệu
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                if (row.IsNewRow) continue;
+                var cells = visibleCols.Select(col =>
+                {
+                    object? val = row.Cells[col.Index].FormattedValue ?? row.Cells[col.Index].Value;
+                    return EscapeCsv(val?.ToString() ?? string.Empty);
+                });
+                sb.AppendLine(string.Join(",", cells));
+            }
+
+            // Ghi với UTF-8 BOM để Microsoft Excel nhận diện đúng bảng mã tiếng Việt có dấu
+            File.WriteAllText(sfd.FileName, sb.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+
+            if (Confirm($"Đã xuất thành công {dgv.Rows.Count} dòng dữ liệu ra file:\r\n{sfd.FileName}\r\n\r\nBạn có muốn mở file này ngay bây giờ không?",
+                    "Xuất Excel thành công"))
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = sfd.FileName,
+                    UseShellExecute = true
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowError($"Không thể xuất file Excel (.csv): {ex.Message}");
+        }
+    }
+
+    private static string EscapeCsv(string input)
+    {
+        string cleaned = input.Replace("\r", " ").Replace("\n", " ").Trim();
+        if (cleaned.Contains(',') || cleaned.Contains('"') || cleaned.Contains(';'))
+        {
+            return $"\"{cleaned.Replace("\"", "\"\"")}\"";
+        }
+        return cleaned;
+    }
 }

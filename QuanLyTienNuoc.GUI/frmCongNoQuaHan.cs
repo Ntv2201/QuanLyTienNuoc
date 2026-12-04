@@ -23,6 +23,7 @@ public partial class frmCongNoQuaHan : Form
         InitializeComponent();
         UiHelper.StyleDataGridView(dgvQuaHan, readOnly: true);
         UiHelper.StyleButton(btnLoc, UiHelper.PrimaryColor);
+        UiHelper.StyleButton(btnXuatExcel, UiHelper.SuccessColor);
         UiHelper.StyleButton(btnInDanhSachNhacNo, UiHelper.DangerColor);
 
         CauHinhCotLuoi();
@@ -211,6 +212,36 @@ public partial class frmCongNoQuaHan : Form
     }
 
     private void btnLoc_Click(object? sender, EventArgs e) => TaiDanhSachQuaHan();
+
+    private void btnXuatExcel_Click(object? sender, EventArgs e)
+    {
+        UiHelper.ExportDataGridViewToCsv(dgvQuaHan, "DanhSachCongNoQuaHan");
+    }
+
+    private void frmCongNoQuaHan_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5)
+        {
+            e.SuppressKeyPress = true;
+            TaiDanhSachQuaHan();
+        }
+        else if ((e.Control && e.KeyCode == Keys.F) || e.KeyCode == Keys.F3)
+        {
+            e.SuppressKeyPress = true;
+            txtTuKhoa.Focus();
+            txtTuKhoa.SelectAll();
+        }
+        else if (e.Control && e.KeyCode == Keys.E)
+        {
+            e.SuppressKeyPress = true;
+            btnXuatExcel_Click(sender, EventArgs.Empty);
+        }
+        else if (e.Control && e.KeyCode == Keys.P)
+        {
+            e.SuppressKeyPress = true;
+            btnInDanhSachNhacNo_Click(sender, EventArgs.Empty);
+        }
+    }
 
     private void btnInDanhSachNhacNo_Click(object? sender, EventArgs e)
     {

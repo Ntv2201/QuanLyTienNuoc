@@ -71,13 +71,13 @@ partial class frmGhiChiSo
         cboTuyenPhanCong.DropDownStyle = ComboBoxStyle.DropDownList;
         cboTuyenPhanCong.Font = new Font("Segoe UI", 9.5F);
         cboTuyenPhanCong.Location = new Point(358, 18);
-        cboTuyenPhanCong.Size = new Size(230, 25);
+        cboTuyenPhanCong.Size = new Size(195, 25);
         cboTuyenPhanCong.SelectedIndexChanged += BoLoc_Changed;
 
         // btnTaiDanhSach
-        btnTaiDanhSach.Location = new Point(598, 16);
-        btnTaiDanhSach.Size = new Size(92, 32);
-        btnTaiDanhSach.Text = "Nạp tuyến";
+        btnTaiDanhSach.Location = new Point(562, 16);
+        btnTaiDanhSach.Size = new Size(88, 32);
+        btnTaiDanhSach.Text = "Nạp (F5)";
         btnTaiDanhSach.Click += btnTaiDanhSach_Click;
 
         // chkTuDongLuuEnter
@@ -85,21 +85,21 @@ partial class frmGhiChiSo
         chkTuDongLuuEnter.Checked = true;
         chkTuDongLuuEnter.Font = new Font("Segoe UI", 9F);
         chkTuDongLuuEnter.ForeColor = Color.FromArgb(21, 128, 61);
-        chkTuDongLuuEnter.Location = new Point(700, 22);
-        chkTuDongLuuEnter.Text = "Tự lưu dòng khi nhấn Enter";
+        chkTuDongLuuEnter.Location = new Point(660, 22);
+        chkTuDongLuuEnter.Text = "Tự lưu khi nhấn Enter";
 
         // btnInSoGhi
         btnInSoGhi.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         btnInSoGhi.Location = new Point(888, 14);
         btnInSoGhi.Size = new Size(160, 36);
-        btnInSoGhi.Text = "🖨️ In sổ ghi giấy";
+        btnInSoGhi.Text = "🖨️ In sổ ghi (Ctrl+P)";
         btnInSoGhi.Click += btnInSoGhi_Click;
 
         // btnLuuToanTuyen
         btnLuuToanTuyen.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         btnLuuToanTuyen.Location = new Point(1056, 14);
         btnLuuToanTuyen.Size = new Size(175, 36);
-        btnLuuToanTuyen.Text = "💾 Lưu bảng chỉ số";
+        btnLuuToanTuyen.Text = "💾 Lưu tuyến (Ctrl+S)";
         btnLuuToanTuyen.Click += btnLuuToanTuyen_Click;
 
         // pnlFooter
@@ -148,9 +148,11 @@ partial class frmGhiChiSo
         Controls.Add(pnlCenter);
         Controls.Add(pnlFooter);
         Controls.Add(pnlTop);
+        KeyPreview = true;
         Name = "frmGhiChiSo";
         Text = "Ghi chỉ số đồng hồ nước & In sổ ghi chỉ số";
         Load += frmGhiChiSo_Load;
+        KeyDown += frmGhiChiSo_KeyDown;
         pnlTop.ResumeLayout(false);
         pnlTop.PerformLayout();
         pnlCenter.ResumeLayout(false);

@@ -25,6 +25,7 @@ internal static class Program
                 () => new frmLogin(),
                 () => new frmCauHinhKetNoi(),
                 () => new frmMain(),
+                () => new frmDashboard(),
                 () => new frmDoiMatKhau(),
                 () => new frmNguoiDung(),
                 () => new frmNhatKyHeThong(),

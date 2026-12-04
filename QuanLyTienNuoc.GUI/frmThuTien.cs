@@ -31,6 +31,7 @@ public partial class frmThuTien : Form
 
         UiHelper.StyleButton(btnTimKiem, UiHelper.PrimaryColor);
         UiHelper.StyleButton(btnTaiLai, UiHelper.NeutralColor);
+        UiHelper.StyleButton(btnXuatExcel, Color.FromArgb(30, 58, 138));
         UiHelper.StyleButton(btnThuTien, UiHelper.SuccessColor);
         UiHelper.StyleButton(btnXemChiTietBac, UiHelper.PrimaryColor);
         UiHelper.StyleButton(btnInLaiBienNhan, Color.FromArgb(51, 65, 85));
@@ -409,6 +410,41 @@ public partial class frmThuTien : Form
         }
 
         MoXemTruocInBienNhan(pt);
+    }
+
+    private void btnXuatExcel_Click(object? sender, EventArgs e)
+    {
+        UiHelper.ExportDataGridViewToCsv(dgvCongNo, "DanhSachCongNoChuaThu");
+    }
+
+    private void frmThuTien_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5)
+        {
+            e.SuppressKeyPress = true;
+            TaiDanhSachCongNoVaPhieuThu();
+        }
+        else if (e.KeyCode == Keys.F9 && btnThuTien.Enabled)
+        {
+            e.SuppressKeyPress = true;
+            btnThuTien_Click(sender, EventArgs.Empty);
+        }
+        else if ((e.Control && e.KeyCode == Keys.F) || e.KeyCode == Keys.F3)
+        {
+            e.SuppressKeyPress = true;
+            txtTimKiem.Focus();
+            txtTimKiem.SelectAll();
+        }
+        else if (e.Control && e.KeyCode == Keys.E)
+        {
+            e.SuppressKeyPress = true;
+            btnXuatExcel_Click(sender, EventArgs.Empty);
+        }
+        else if (e.Control && e.KeyCode == Keys.P)
+        {
+            e.SuppressKeyPress = true;
+            btnInLaiBienNhan_Click(sender, EventArgs.Empty);
+        }
     }
 
     private void MoXemTruocInBienNhan(ThanhToanDTO phieuThu)
