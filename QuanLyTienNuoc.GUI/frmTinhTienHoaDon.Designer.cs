@@ -29,6 +29,7 @@ partial class frmTinhTienHoaDon
         lblThongKeKy = new Label();
         pnlBottom = new Panel();
         btnXemChiTiet = new Button();
+        btnXuatExcel = new Button();
         lblLyDoHuy = new Label();
         txtLyDoHuy = new TextBox();
         btnHuyHoaDon = new Button();
@@ -133,15 +134,22 @@ partial class frmTinhTienHoaDon
         pnlBottom.Controls.Add(btnHuyHoaDon);
         pnlBottom.Controls.Add(txtLyDoHuy);
         pnlBottom.Controls.Add(lblLyDoHuy);
+        pnlBottom.Controls.Add(btnXuatExcel);
         pnlBottom.Controls.Add(btnXemChiTiet);
         pnlBottom.Dock = DockStyle.Bottom;
         pnlBottom.Height = 62;
 
         // btnXemChiTiet
         btnXemChiTiet.Location = new Point(14, 12);
-        btnXemChiTiet.Size = new Size(235, 38);
-        btnXemChiTiet.Text = "🔍 Xem chi tiết bậc & In HĐ";
+        btnXemChiTiet.Size = new Size(215, 38);
+        btnXemChiTiet.Text = "🔍 Xem chi tiết & In HĐ";
         btnXemChiTiet.Click += btnXemChiTiet_Click;
+
+        // btnXuatExcel
+        btnXuatExcel.Location = new Point(236, 12);
+        btnXuatExcel.Size = new Size(165, 38);
+        btnXuatExcel.Text = "📥 Xuất Excel (.csv)";
+        btnXuatExcel.Click += btnXuatExcel_Click;
 
         // lblLyDoHuy
         lblLyDoHuy.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -185,9 +193,11 @@ partial class frmTinhTienHoaDon
         Controls.Add(pnlBottom);
         Controls.Add(pnlSummary);
         Controls.Add(pnlTop);
+        KeyPreview = true;
         Name = "frmTinhTienHoaDon";
         Text = "Tính tiền - Phát hành & Quản lý Hóa đơn";
         Load += frmTinhTienHoaDon_Load;
+        KeyDown += frmTinhTienHoaDon_KeyDown;
         pnlTop.ResumeLayout(false);
         pnlTop.PerformLayout();
         pnlSummary.ResumeLayout(false);
@@ -212,6 +222,7 @@ partial class frmTinhTienHoaDon
     private Label lblThongKeKy;
     private Panel pnlBottom;
     private Button btnXemChiTiet;
+    private Button btnXuatExcel;
     private Label lblLyDoHuy;
     private TextBox txtLyDoHuy;
     private Button btnHuyHoaDon;

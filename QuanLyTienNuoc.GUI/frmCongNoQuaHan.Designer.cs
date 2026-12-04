@@ -23,6 +23,7 @@ partial class frmCongNoQuaHan
         lblNgayUnit = new Label();
         txtTuKhoa = new TextBox();
         btnLoc = new Button();
+        btnXuatExcel = new Button();
         btnInDanhSachNhacNo = new Button();
         pnlAlert = new Panel();
         lblThongKeQuaHan = new Label();
@@ -38,6 +39,7 @@ partial class frmCongNoQuaHan
         // pnlFilter
         pnlFilter.BackColor = Color.White;
         pnlFilter.Controls.Add(btnInDanhSachNhacNo);
+        pnlFilter.Controls.Add(btnXuatExcel);
         pnlFilter.Controls.Add(btnLoc);
         pnlFilter.Controls.Add(txtTuKhoa);
         pnlFilter.Controls.Add(lblNgayUnit);
@@ -51,55 +53,62 @@ partial class frmCongNoQuaHan
         // lblTuyen
         lblTuyen.AutoSize = true;
         lblTuyen.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-        lblTuyen.Location = new Point(14, 21);
-        lblTuyen.Text = "Tuyến đọc:";
+        lblTuyen.Location = new Point(12, 21);
+        lblTuyen.Text = "Tuyến:";
 
         // cboTuyen
         cboTuyen.DropDownStyle = ComboBoxStyle.DropDownList;
         cboTuyen.Font = new Font("Segoe UI", 9.5F);
-        cboTuyen.Location = new Point(92, 17);
-        cboTuyen.Size = new Size(220, 25);
+        cboTuyen.Location = new Point(66, 17);
+        cboTuyen.Size = new Size(195, 25);
         cboTuyen.SelectedIndexChanged += Filter_Changed;
 
         // lblMinNgay
         lblMinNgay.AutoSize = true;
         lblMinNgay.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-        lblMinNgay.Location = new Point(326, 21);
-        lblMinNgay.Text = "Quá hạn tối thiểu:";
+        lblMinNgay.Location = new Point(272, 21);
+        lblMinNgay.Text = "Quá hạn >= :";
 
         // nudMinNgayQuaHan
         nudMinNgayQuaHan.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-        nudMinNgayQuaHan.Location = new Point(448, 17);
+        nudMinNgayQuaHan.Location = new Point(362, 17);
         nudMinNgayQuaHan.Maximum = new decimal([3650, 0, 0, 0]);
         nudMinNgayQuaHan.Minimum = new decimal([1, 0, 0, 0]);
-        nudMinNgayQuaHan.Size = new Size(72, 25);
+        nudMinNgayQuaHan.Size = new Size(65, 25);
         nudMinNgayQuaHan.Value = new decimal([1, 0, 0, 0]);
         nudMinNgayQuaHan.ValueChanged += Filter_Changed;
 
         // lblNgayUnit
         lblNgayUnit.AutoSize = true;
         lblNgayUnit.Font = new Font("Segoe UI", 9.5F);
-        lblNgayUnit.Location = new Point(525, 21);
+        lblNgayUnit.Location = new Point(431, 21);
         lblNgayUnit.Text = "ngày";
 
         // txtTuKhoa
         txtTuKhoa.Font = new Font("Segoe UI", 9.5F);
-        txtTuKhoa.Location = new Point(572, 17);
-        txtTuKhoa.PlaceholderText = "Mã KH, Tên KH, SĐT...";
-        txtTuKhoa.Size = new Size(185, 25);
+        txtTuKhoa.Location = new Point(474, 17);
+        txtTuKhoa.PlaceholderText = "Mã KH, Tên KH, SĐT (Ctrl+F)...";
+        txtTuKhoa.Size = new Size(175, 25);
         txtTuKhoa.KeyDown += txtTuKhoa_KeyDown;
 
         // btnLoc
-        btnLoc.Location = new Point(766, 15);
-        btnLoc.Size = new Size(88, 32);
-        btnLoc.Text = "Lọc nợ";
+        btnLoc.Location = new Point(656, 15);
+        btnLoc.Size = new Size(76, 32);
+        btnLoc.Text = "Lọc";
         btnLoc.Click += btnLoc_Click;
+
+        // btnXuatExcel
+        btnXuatExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnXuatExcel.Location = new Point(756, 14);
+        btnXuatExcel.Size = new Size(146, 36);
+        btnXuatExcel.Text = "📥 Xuất Excel";
+        btnXuatExcel.Click += btnXuatExcel_Click;
 
         // btnInDanhSachNhacNo
         btnInDanhSachNhacNo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnInDanhSachNhacNo.Location = new Point(868, 13);
-        btnInDanhSachNhacNo.Size = new Size(262, 38);
-        btnInDanhSachNhacNo.Text = "🖨️ In DS Nhắc nợ / Ngừng cấp nước";
+        btnInDanhSachNhacNo.Location = new Point(910, 14);
+        btnInDanhSachNhacNo.Size = new Size(222, 36);
+        btnInDanhSachNhacNo.Text = "🖨️ In DS Nhắc nợ (Ctrl+P)";
         btnInDanhSachNhacNo.Click += btnInDanhSachNhacNo_Click;
 
         // pnlAlert
@@ -135,9 +144,11 @@ partial class frmCongNoQuaHan
         Controls.Add(pnlCenter);
         Controls.Add(pnlAlert);
         Controls.Add(pnlFilter);
+        KeyPreview = true;
         Name = "frmCongNoQuaHan";
         Text = "Danh sách Công nợ Quá hạn & Nhắc nợ";
         Load += frmCongNoQuaHan_Load;
+        KeyDown += frmCongNoQuaHan_KeyDown;
         pnlFilter.ResumeLayout(false);
         pnlFilter.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)nudMinNgayQuaHan).EndInit();
@@ -155,6 +166,7 @@ partial class frmCongNoQuaHan
     private Label lblNgayUnit;
     private TextBox txtTuKhoa;
     private Button btnLoc;
+    private Button btnXuatExcel;
     private Button btnInDanhSachNhacNo;
     private Panel pnlAlert;
     private Label lblThongKeQuaHan;

@@ -1,4 +1,6 @@
+using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
+using System.Drawing.Text;
 using QuanLyTienNuoc.BLL;
 using QuanLyTienNuoc.DTO;
 
@@ -6,7 +8,7 @@ namespace QuanLyTienNuoc.GUI;
 
 /// <summary>
 /// Form Báo cáo Thống kê Doanh thu &amp; Công nợ đọc từ vw_ThongKeDoanhThuTheoKy:
-/// Hiển thị 4 thẻ KPI tổng hợp + bảng chi tiết theo 4 nhóm đối tượng + In báo cáo
+/// Hiển thị 4 thẻ KPI tổng hợp + 2 Biểu đồ trực quan GDI+ + Xuất Excel CSV + In báo cáo
 /// </summary>
 public partial class frmBaoCaoThongKe : Form
 {
@@ -22,7 +24,11 @@ public partial class frmBaoCaoThongKe : Form
     {
         InitializeComponent();
         UiHelper.StyleDataGridView(dgvBaoCao, readOnly: true);
+        UiHelper.EnableDoubleBuffer(pnlChartTheoKy);
+        UiHelper.EnableDoubleBuffer(pnlChartTheoNhom);
+
         UiHelper.StyleButton(btnThongKe, UiHelper.PrimaryColor);
+        UiHelper.StyleButton(btnXuatExcel, UiHelper.SuccessColor);
         UiHelper.StyleButton(btnInBaoCao, Color.FromArgb(30, 58, 138));
 
         CauHinhCotLuoi();
@@ -189,11 +195,166 @@ public partial class frmBaoCaoThongKe : Form
 
             lblKpiCongNo.Text = $"{tongCongNo:N0} đ";
             lblKpiCongNoSub.Text = $"Tỷ lệ còn nợ: {(tongPhatSinh > 0 ? Math.Round(100m - tyLeThu, 1) : 0m):0.#}%";
+
+            pnlChartTheoKy.Invalidate();
+            pnlChartTheoNhom.Invalidate();
         }
         catch (Exception ex)
         {
             UiHelper.ShowError($"Không thể tải dữ liệu thống kê: {ex.Message}");
         }
+    }
+
+    /// <summary>
+    /// Vẽ biểu đồ cột nhóm GDI+ so sánh Tổng phát sinh vs Đã thu theo từng Kỳ
+    /// </summary>
+    private void pnlChartTheoKy_Paint(object? sender, PaintEventArgs e)
+    {
+        Graphics g = e.Graphics;
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+
+        Rectangle r = pnlChartTheoKy.ClientRectangle;
+        if (r.Width < 100 || r.Height < 80) return;
+
+        using var fSmall = new Font("Segoe UI", 8.25F);
+        using var fBold = new Font("Segoe UI Semibold", 8.25F, FontStyle.Bold);
+        using var bPhatSinh = new SolidBrush(Color.FromArgb(2, 132, 199));
+        using var bDaThu = new SolidBrush(Color.FromArgb(22, 163, 74));
+        using var penGrid = new Pen(Color.FromArgb(226, 232, 240), 1F) { DashStyle = DashStyle.Dot };
+        using var penAxis = new Pen(Color.FromArgb(148, 163, 184), 1F);
+
+        var kyGroups = _duLieuHienTai
+            .GroupBy(x => x.MaKy)
+            .OrderBy(k => k.Key)
+            .TakeLast(6)
+            .Select(k => new
+            {
+                MaKy = k.Key,
+                PhatSinh = k.Sum(v => v.TongDoanhThuPhatSinh),
+                DaThu = k.Sum(v => v.DoanhThuDaThu)
+            })
+            .ToList();
+
+        if (kyGroups.Count == 0)
+        {
+            var sfEmpty = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+            g.DrawString("Không có số liệu kỳ để vẽ biểu đồ.", fSmall, Brushes.Gray, r, sfEmpty);
+            return;
+        }
+
+        // Legend góc trên phải
+        g.FillRectangle(bPhatSinh, r.Right - 190, 2, 11, 11);
+        g.DrawString("Phát sinh", fSmall, Brushes.DarkSlateGray, r.Right - 176, 0);
+        g.FillRectangle(bDaThu, r.Right - 96, 2, 11, 11);
+        g.DrawString("Đã thu", fSmall, Brushes.DarkSlateGray, r.Right - 82, 0);
+
+        int padLeft = 58, padRight = 10, padTop = 22, padBottom = 24;
+        int plotW = r.Width - padLeft - padRight;
+        int plotH = r.Height - padTop - padBottom;
+        if (plotW <= 20 || plotH <= 20) return;
+
+        decimal maxVal = kyGroups.Max(x => Math.Max(x.PhatSinh, x.DaThu));
+        if (maxVal <= 0) maxVal = 1_000_000m;
+        maxVal *= 1.18m;
+
+        var sfRight = new StringFormat { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Center };
+        var sfCenter = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+
+        for (int s = 0; s <= 3; s++)
+        {
+            float gy = padTop + plotH - (plotH * s / 3f);
+            g.DrawLine(s == 0 ? penAxis : penGrid, padLeft, gy, padLeft + plotW, gy);
+            g.DrawString(FormatShortMoney(maxVal * s / 3m), fSmall, Brushes.DimGray,
+                new RectangleF(0, gy - 8, padLeft - 6, 16), sfRight);
+        }
+
+        float groupW = plotW / (float)kyGroups.Count;
+        float barW = Math.Clamp(groupW * 0.28f, 10f, 32f);
+
+        for (int i = 0; i < kyGroups.Count; i++)
+        {
+            var item = kyGroups[i];
+            float cx = padLeft + groupW * i + groupW / 2f;
+            float h1 = (float)(item.PhatSinh / maxVal) * plotH;
+            float h2 = (float)(item.DaThu / maxVal) * plotH;
+
+            g.FillRectangle(bPhatSinh, cx - barW - 1.5f, padTop + plotH - h1, barW, Math.Max(2f, h1));
+            g.FillRectangle(bDaThu, cx + 1.5f, padTop + plotH - h2, barW, Math.Max(2f, h2));
+
+            g.DrawString(item.MaKy, fBold, Brushes.DarkSlateGray,
+                new RectangleF(cx - groupW / 2f, padTop + plotH + 4, groupW, 18), sfCenter);
+        }
+    }
+
+    /// <summary>
+    /// Vẽ biểu đồ thanh ngang cơ cấu doanh thu &amp; tỷ trọng % theo 4 nhóm đối tượng
+    /// </summary>
+    private void pnlChartTheoNhom_Paint(object? sender, PaintEventArgs e)
+    {
+        Graphics g = e.Graphics;
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+
+        Rectangle r = pnlChartTheoNhom.ClientRectangle;
+        if (r.Width < 120 || r.Height < 80) return;
+
+        using var fLabel = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold);
+        using var fVal = new Font("Segoe UI", 8.25F);
+        using var brushTrack = new SolidBrush(Color.FromArgb(241, 245, 249));
+
+        decimal tongTatCa = _duLieuHienTai.Sum(x => x.TongDoanhThuPhatSinh);
+        if (tongTatCa <= 0)
+        {
+            var sfEmpty = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+            g.DrawString("Không có dữ liệu tỷ trọng nhóm đối tượng.", fVal, Brushes.Gray, r, sfEmpty);
+            return;
+        }
+
+        (string Code, string Name, Color Color)[] groups =
+        [
+            (AppConstants.NhomDoiTuong.SinhHoat, "Sinh hoạt", Color.FromArgb(2, 132, 199)),
+            (AppConstants.NhomDoiTuong.KinhDoanh, "Kinh doanh", Color.FromArgb(217, 119, 6)),
+            (AppConstants.NhomDoiTuong.SanXuat, "Sản xuất", Color.FromArgb(22, 163, 74)),
+            (AppConstants.NhomDoiTuong.HanhChinh, "Hành chính", Color.FromArgb(79, 70, 229))
+        ];
+
+        int rowH = Math.Max(28, (r.Height - 8) / 4);
+        int barLeft = 92;
+        int barMaxW = Math.Max(40, r.Width - barLeft - 125);
+
+        for (int i = 0; i < groups.Length; i++)
+        {
+            var grp = groups[i];
+            decimal val = _duLieuHienTai
+                .Where(x => string.Equals(x.NhomDoiTuong, grp.Code, StringComparison.OrdinalIgnoreCase))
+                .Sum(x => x.TongDoanhThuPhatSinh);
+
+            decimal pct = Math.Round(val * 100m / tongTatCa, 1);
+            int y = 6 + i * rowH;
+
+            g.DrawString(grp.Name, fLabel, Brushes.DarkSlateGray, 4, y + 4);
+
+            Rectangle trackRect = new(barLeft, y + 6, barMaxW, 14);
+            g.FillRectangle(brushTrack, trackRect);
+
+            int fillW = (int)Math.Round((double)(val / tongTatCa) * barMaxW);
+            if (fillW > 0)
+            {
+                using var bFill = new SolidBrush(grp.Color);
+                g.FillRectangle(bFill, new Rectangle(barLeft, y + 6, Math.Max(3, fillW), 14));
+            }
+
+            g.DrawString($"{FormatShortMoney(val)} ({pct:0.#}%)", fVal, Brushes.Black, barLeft + barMaxW + 8, y + 4);
+        }
+    }
+
+    private static string FormatShortMoney(decimal val)
+    {
+        if (val >= 1_000_000_000m) return $"{(val / 1_000_000_000m):0.##} tỷ";
+        if (val >= 1_000_000m) return $"{(val / 1_000_000m):0.##} tr";
+        if (val >= 1_000m) return $"{(val / 1_000m):0.#}k";
+        return $"{val:0}";
     }
 
     private void Filter_Changed(object? sender, EventArgs e)
@@ -203,6 +364,30 @@ public partial class frmBaoCaoThongKe : Form
     }
 
     private void btnThongKe_Click(object? sender, EventArgs e) => TaiDuLieuBaoCao();
+
+    private void btnXuatExcel_Click(object? sender, EventArgs e)
+    {
+        UiHelper.ExportDataGridViewToCsv(dgvBaoCao, "BaoCaoDoanhThuTienNuoc");
+    }
+
+    private void frmBaoCaoThongKe_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5)
+        {
+            e.SuppressKeyPress = true;
+            TaiDuLieuBaoCao();
+        }
+        else if (e.Control && e.KeyCode == Keys.E)
+        {
+            e.SuppressKeyPress = true;
+            btnXuatExcel_Click(sender, EventArgs.Empty);
+        }
+        else if (e.Control && e.KeyCode == Keys.P)
+        {
+            e.SuppressKeyPress = true;
+            btnInBaoCao_Click(sender, EventArgs.Empty);
+        }
+    }
 
     private void btnInBaoCao_Click(object? sender, EventArgs e)
     {
@@ -264,17 +449,17 @@ public partial class frmBaoCaoThongKe : Form
 
         int[] cw =
         [
-            (int)(w * 0.08), // Kỳ
-            (int)(w * 0.18), // Nhóm ĐT
-            (int)(w * 0.06), // Số HĐ
-            (int)(w * 0.09), // SL
-            (int)(w * 0.12), // Tiền nước
-            (int)(w * 0.09), // VAT
-            (int)(w * 0.09), // BVMT
-            (int)(w * 0.11), // Tổng PS
-            (int)(w * 0.09), // Đã thu
+            (int)(w * 0.08),
+            (int)(w * 0.18),
+            (int)(w * 0.06),
+            (int)(w * 0.09),
+            (int)(w * 0.12),
+            (int)(w * 0.09),
+            (int)(w * 0.09),
+            (int)(w * 0.11),
+            (int)(w * 0.09),
             w - (int)(w * 0.08) - (int)(w * 0.18) - (int)(w * 0.06) - (int)(w * 0.09)
-              - (int)(w * 0.12) - (int)(w * 0.09) - (int)(w * 0.09) - (int)(w * 0.11) - (int)(w * 0.09) // Còn nợ
+              - (int)(w * 0.12) - (int)(w * 0.09) - (int)(w * 0.09) - (int)(w * 0.11) - (int)(w * 0.09)
         ];
         string[] cols = ["Kỳ", "Nhóm đối tượng", "Số HĐ", "SL (m³)", "Tiền nước", "VAT", "BVMT", "Tổng phát sinh", "Đã thu", "Còn nợ"];
 
@@ -328,7 +513,6 @@ public partial class frmBaoCaoThongKe : Form
             _printIndex++;
         }
 
-        // Dòng tổng cộng cuối bảng
         cx = x;
         string[] totals =
         [

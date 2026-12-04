@@ -24,6 +24,7 @@ public partial class frmTinhTienHoaDon : Form
         UiHelper.StyleButton(btnTimKiem, UiHelper.PrimaryColor);
         UiHelper.StyleButton(btnPhatHanhHangLoat, UiHelper.SuccessColor);
         UiHelper.StyleButton(btnXemChiTiet, UiHelper.PrimaryColor);
+        UiHelper.StyleButton(btnXuatExcel, Color.FromArgb(30, 58, 138));
         UiHelper.StyleButton(btnHuyHoaDon, UiHelper.DangerColor);
 
         CauHinhCotLuoi();
@@ -315,6 +316,31 @@ public partial class frmTinhTienHoaDon : Form
     }
 
     private void btnXemChiTiet_Click(object? sender, EventArgs e) => MoChiTietHoaDonDangChon();
+
+    private void btnXuatExcel_Click(object? sender, EventArgs e)
+    {
+        UiHelper.ExportDataGridViewToCsv(dgvHoaDon, "DanhSachHoaDonTienNuoc");
+    }
+
+    private void frmTinhTienHoaDon_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5)
+        {
+            e.SuppressKeyPress = true;
+            TaiDanhSach();
+        }
+        else if ((e.Control && e.KeyCode == Keys.F) || e.KeyCode == Keys.F3)
+        {
+            e.SuppressKeyPress = true;
+            txtTuKhoa.Focus();
+            txtTuKhoa.SelectAll();
+        }
+        else if (e.Control && e.KeyCode == Keys.E)
+        {
+            e.SuppressKeyPress = true;
+            btnXuatExcel_Click(sender, EventArgs.Empty);
+        }
+    }
 
     private void MoChiTietHoaDonDangChon()
     {

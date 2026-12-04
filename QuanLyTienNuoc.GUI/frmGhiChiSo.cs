@@ -366,6 +366,25 @@ public partial class frmGhiChiSo : Form
 
     private void btnTaiDanhSach_Click(object? sender, EventArgs e) => TaiBangGhiSo();
 
+    private void frmGhiChiSo_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5)
+        {
+            e.SuppressKeyPress = true;
+            TaiBangGhiSo();
+        }
+        else if (e.Control && e.KeyCode == Keys.S)
+        {
+            e.SuppressKeyPress = true;
+            btnLuuToanTuyen_Click(sender, EventArgs.Empty);
+        }
+        else if (e.Control && e.KeyCode == Keys.P)
+        {
+            e.SuppressKeyPress = true;
+            btnInSoGhi_Click(sender, EventArgs.Empty);
+        }
+    }
+
     private void btnLuuToanTuyen_Click(object? sender, EventArgs e)
     {
         dgvGhiSo.EndEdit();

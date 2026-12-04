@@ -24,6 +24,7 @@ partial class frmThuTien
         cboLocTuyen = new ComboBox();
         btnTimKiem = new Button();
         btnTaiLai = new Button();
+        btnXuatExcel = new Button();
         pnlRight = new Panel();
         lblQuayTitle = new Label();
         lblMaHDChon = new Label();
@@ -59,6 +60,7 @@ partial class frmThuTien
 
         // pnlFilter
         pnlFilter.BackColor = Color.White;
+        pnlFilter.Controls.Add(btnXuatExcel);
         pnlFilter.Controls.Add(btnTaiLai);
         pnlFilter.Controls.Add(btnTimKiem);
         pnlFilter.Controls.Add(cboLocTuyen);
@@ -73,53 +75,60 @@ partial class frmThuTien
         // lblTim
         lblTim.AutoSize = true;
         lblTim.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-        lblTim.Location = new Point(14, 21);
+        lblTim.Location = new Point(12, 21);
         lblTim.Text = "Tra cứu:";
 
         // txtTimKiem
         txtTimKiem.Font = new Font("Segoe UI", 9.5F);
-        txtTimKiem.Location = new Point(78, 17);
-        txtTimKiem.PlaceholderText = "Mã HĐ, Mã KH, Họ tên, SĐT...";
-        txtTimKiem.Size = new Size(235, 25);
+        txtTimKiem.Location = new Point(74, 17);
+        txtTimKiem.PlaceholderText = "Mã HĐ, Mã KH, Họ tên, SĐT (Ctrl+F)...";
+        txtTimKiem.Size = new Size(215, 25);
         txtTimKiem.KeyDown += txtTimKiem_KeyDown;
 
         // lblKy
         lblKy.AutoSize = true;
         lblKy.Font = new Font("Segoe UI", 9.5F);
-        lblKy.Location = new Point(326, 21);
+        lblKy.Location = new Point(298, 21);
         lblKy.Text = "Kỳ:";
 
         // cboLocKy
         cboLocKy.DropDownStyle = ComboBoxStyle.DropDownList;
         cboLocKy.Font = new Font("Segoe UI", 9.5F);
-        cboLocKy.Location = new Point(354, 17);
-        cboLocKy.Size = new Size(115, 25);
+        cboLocKy.Location = new Point(326, 17);
+        cboLocKy.Size = new Size(105, 25);
         cboLocKy.SelectedIndexChanged += Filter_Changed;
 
         // lblTuyen
         lblTuyen.AutoSize = true;
         lblTuyen.Font = new Font("Segoe UI", 9.5F);
-        lblTuyen.Location = new Point(482, 21);
+        lblTuyen.Location = new Point(440, 21);
         lblTuyen.Text = "Tuyến:";
 
         // cboLocTuyen
         cboLocTuyen.DropDownStyle = ComboBoxStyle.DropDownList;
         cboLocTuyen.Font = new Font("Segoe UI", 9.5F);
-        cboLocTuyen.Location = new Point(530, 17);
-        cboLocTuyen.Size = new Size(215, 25);
+        cboLocTuyen.Location = new Point(488, 17);
+        cboLocTuyen.Size = new Size(185, 25);
         cboLocTuyen.SelectedIndexChanged += Filter_Changed;
 
         // btnTimKiem
-        btnTimKiem.Location = new Point(756, 15);
-        btnTimKiem.Size = new Size(92, 32);
-        btnTimKiem.Text = "Tìm kiếm";
+        btnTimKiem.Location = new Point(682, 15);
+        btnTimKiem.Size = new Size(76, 32);
+        btnTimKiem.Text = "Tìm";
         btnTimKiem.Click += btnTimKiem_Click;
 
         // btnTaiLai
-        btnTaiLai.Location = new Point(856, 15);
+        btnTaiLai.Location = new Point(764, 15);
         btnTaiLai.Size = new Size(88, 32);
         btnTaiLai.Text = "Làm mới";
         btnTaiLai.Click += btnTaiLai_Click;
+
+        // btnXuatExcel
+        btnXuatExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnXuatExcel.Location = new Point(985, 15);
+        btnXuatExcel.Size = new Size(146, 32);
+        btnXuatExcel.Text = "📥 Xuất Excel";
+        btnXuatExcel.Click += btnXuatExcel_Click;
 
         // pnlRight
         pnlRight.BackColor = Color.White;
@@ -222,7 +231,7 @@ partial class frmThuTien
         // btnThuTien
         btnThuTien.Location = new Point(18, 464);
         btnThuTien.Size = new Size(334, 44);
-        btnThuTien.Text = "💰 THU TIỀN TRỌN GÓI (sp_ThuTienHoaDon)";
+        btnThuTien.Text = "💰 THU TIỀN & GẠCH NỢ (F9)";
         btnThuTien.Click += btnThuTien_Click;
 
         // btnXemChiTietBac
@@ -300,9 +309,11 @@ partial class frmThuTien
         Controls.Add(pnlLeftWrap);
         Controls.Add(pnlRight);
         Controls.Add(pnlFilter);
+        KeyPreview = true;
         Name = "frmThuTien";
         Text = "Tra cứu Công nợ & Thu tiền Hóa đơn";
         Load += frmThuTien_Load;
+        KeyDown += frmThuTien_KeyDown;
         pnlFilter.ResumeLayout(false);
         pnlFilter.PerformLayout();
         pnlRight.ResumeLayout(false);
@@ -326,6 +337,7 @@ partial class frmThuTien
     private ComboBox cboLocTuyen;
     private Button btnTimKiem;
     private Button btnTaiLai;
+    private Button btnXuatExcel;
     private Panel pnlRight;
     private Label lblQuayTitle;
     private Label lblMaHDChon;
