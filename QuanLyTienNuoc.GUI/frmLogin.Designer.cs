@@ -22,6 +22,7 @@ partial class frmLogin
         lblServerInfo = new Label();
         lblDemoHint = new Label();
         pnlRight = new Panel();
+        btnToggleTheme = new Button();
         lblLoginTitle = new Label();
         lblLoginSub = new Label();
         lblUser = new Label();
@@ -88,6 +89,7 @@ partial class frmLogin
 
         // pnlRight
         pnlRight.BackColor = Color.White;
+        pnlRight.Controls.Add(btnToggleTheme);
         pnlRight.Controls.Add(btnThoat);
         pnlRight.Controls.Add(btnCauHinhServer);
         pnlRight.Controls.Add(btnDangNhap);
@@ -100,18 +102,25 @@ partial class frmLogin
         pnlRight.Controls.Add(lblLoginTitle);
         pnlRight.Dock = DockStyle.Fill;
 
+        // btnToggleTheme
+        btnToggleTheme.Location = new Point(282, 12);
+        btnToggleTheme.Size = new Size(116, 26);
+        btnToggleTheme.TabStop = false;
+        btnToggleTheme.Text = "🌙  Nền tối";
+        btnToggleTheme.Click += btnToggleTheme_Click;
+
         // lblLoginTitle
         lblLoginTitle.AutoSize = true;
         lblLoginTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
         lblLoginTitle.ForeColor = Color.FromArgb(15, 23, 42);
-        lblLoginTitle.Location = new Point(42, 36);
+        lblLoginTitle.Location = new Point(42, 42);
         lblLoginTitle.Text = "ĐĂNG NHẬP HỆ THỐNG";
 
         // lblLoginSub
         lblLoginSub.AutoSize = true;
         lblLoginSub.Font = new Font("Segoe UI", 9.5F);
         lblLoginSub.ForeColor = Color.FromArgb(100, 116, 139);
-        lblLoginSub.Location = new Point(44, 72);
+        lblLoginSub.Location = new Point(44, 76);
         lblLoginSub.Text = "Vui lòng nhập thông tin tài khoản được cấp quyền";
 
         // lblUser
@@ -194,6 +203,7 @@ partial class frmLogin
     private Label lblServerInfo = null!;
     private Label lblDemoHint = null!;
     private Panel pnlRight = null!;
+    private Button btnToggleTheme = null!;
     private Label lblLoginTitle = null!;
     private Label lblLoginSub = null!;
     private Label lblUser = null!;

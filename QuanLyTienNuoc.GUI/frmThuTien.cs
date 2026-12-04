@@ -162,6 +162,7 @@ public partial class frmThuTien : Form
 
     private void frmThuTien_Load(object? sender, EventArgs e)
     {
+        ThemeManager.ApplyTheme(this);
         if (!UserSession.IsThuNgan && !UserSession.IsAdmin)
         {
             UiHelper.ShowError("Chỉ Thu ngân hoặc Quản trị viên mới có quyền truy cập Quầy thu tiền.");

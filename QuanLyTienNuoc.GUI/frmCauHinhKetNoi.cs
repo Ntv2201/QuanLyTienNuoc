@@ -21,6 +21,7 @@ public partial class frmCauHinhKetNoi : Form
 
     private void frmCauHinhKetNoi_Load(object? sender, EventArgs e)
     {
+        ThemeManager.ApplyTheme(this);
         string currentConn = _cauHinhBll.LayChuoiKetNoiHienTai();
         txtConnectionString.Text = currentConn;
         PhanTichChuoiKetNoiLenForm(currentConn);

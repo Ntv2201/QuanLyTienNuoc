@@ -16,12 +16,26 @@ public partial class frmLogin : Form
         UiHelper.StyleButton(btnDangNhap, UiHelper.PrimaryColor);
         UiHelper.StyleButton(btnCauHinhServer, Color.FromArgb(51, 65, 85));
         UiHelper.StyleButton(btnThoat, Color.FromArgb(148, 163, 184));
+        UiHelper.StyleThemeToggleButton(btnToggleTheme);
     }
 
     private void frmLogin_Load(object? sender, EventArgs e)
     {
         CapNhatThongTinServerHienTai();
+        ApDungThemeGiaoDien();
         txtTenDangNhap.Focus();
+    }
+
+    private void ApDungThemeGiaoDien()
+    {
+        ThemeManager.ApplyTheme(this);
+        UiHelper.StyleThemeToggleButton(btnToggleTheme);
+    }
+
+    private void btnToggleTheme_Click(object? sender, EventArgs e)
+    {
+        ThemeManager.ToggleTheme();
+        ApDungThemeGiaoDien();
     }
 
     private void CapNhatThongTinServerHienTai()
@@ -65,6 +79,7 @@ public partial class frmLogin : Form
             if (mainForm.IsLoggingOut)
             {
                 txtMatKhau.Clear();
+                ApDungThemeGiaoDien();
                 Show();
                 CapNhatThongTinServerHienTai();
                 txtTenDangNhap.Focus();

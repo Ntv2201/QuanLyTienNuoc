@@ -18,6 +18,7 @@ public partial class frmDoiMatKhau : Form
 
     private void frmDoiMatKhau_Load(object? sender, EventArgs e)
     {
+        ThemeManager.ApplyTheme(this);
         CanGiuaThe();
         var current = UserSession.CurrentUser;
         if (current != null)

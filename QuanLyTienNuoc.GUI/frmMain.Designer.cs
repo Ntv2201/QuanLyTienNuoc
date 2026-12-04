@@ -26,7 +26,9 @@ partial class frmMain
         lblCurrentUser = new Label();
         lblCurrentRole = new Label();
         pnlTopBar = new Panel();
+        pnlTopRight = new Panel();
         lblPageTitle = new Label();
+        btnToggleTheme = new Button();
         lblClock = new Label();
         pnlContent = new Panel();
         tmrClock = new System.Windows.Forms.Timer(components);
@@ -34,6 +36,7 @@ partial class frmMain
         pnlSidebarBottom.SuspendLayout();
         pnlBrand.SuspendLayout();
         pnlTopBar.SuspendLayout();
+        pnlTopRight.SuspendLayout();
         SuspendLayout();
 
         // pnlSidebar
@@ -42,7 +45,7 @@ partial class frmMain
         pnlSidebar.Controls.Add(pnlSidebarBottom);
         pnlSidebar.Controls.Add(pnlBrand);
         pnlSidebar.Dock = DockStyle.Left;
-        pnlSidebar.Width = 268;
+        pnlSidebar.Width = 284;
 
         // pnlBrand
         pnlBrand.BackColor = Color.FromArgb(12, 19, 36);
@@ -65,7 +68,7 @@ partial class frmMain
         lblCurrentUser.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
         lblCurrentUser.ForeColor = Color.White;
         lblCurrentUser.Location = new Point(18, 48);
-        lblCurrentUser.Size = new Size(232, 22);
+        lblCurrentUser.Size = new Size(248, 22);
         lblCurrentUser.Text = "Người dùng";
 
         // lblCurrentRole
@@ -73,14 +76,14 @@ partial class frmMain
         lblCurrentRole.Font = new Font("Segoe UI", 8.75F);
         lblCurrentRole.ForeColor = Color.FromArgb(148, 163, 184);
         lblCurrentRole.Location = new Point(18, 72);
-        lblCurrentRole.Size = new Size(232, 22);
+        lblCurrentRole.Size = new Size(248, 22);
         lblCurrentRole.Text = "Vai trò";
 
         // flpMenu
         flpMenu.AutoScroll = true;
         flpMenu.Dock = DockStyle.Fill;
         flpMenu.FlowDirection = FlowDirection.TopDown;
-        flpMenu.Padding = new Padding(10, 10, 10, 10);
+        flpMenu.Padding = new Padding(12, 10, 12, 10);
         flpMenu.WrapContents = false;
 
         // pnlSidebarBottom
@@ -93,41 +96,58 @@ partial class frmMain
 
         // btnDoiMatKhau
         btnDoiMatKhau.Location = new Point(12, 10);
-        btnDoiMatKhau.Size = new Size(244, 38);
+        btnDoiMatKhau.Size = new Size(260, 38);
         btnDoiMatKhau.Text = "🔑  Đổi mật khẩu cá nhân";
         btnDoiMatKhau.TextAlign = ContentAlignment.MiddleLeft;
-        btnDoiMatKhau.Padding = new Padding(12, 0, 0, 0);
+        btnDoiMatKhau.Padding = new Padding(12, 0, 10, 0);
+        btnDoiMatKhau.UseMnemonic = false;
         btnDoiMatKhau.Click += btnDoiMatKhau_Click;
 
         // btnDangXuat
         btnDangXuat.Location = new Point(12, 54);
-        btnDangXuat.Size = new Size(244, 38);
+        btnDangXuat.Size = new Size(260, 38);
         btnDangXuat.Text = "🚪  Đăng xuất tài khoản";
         btnDangXuat.TextAlign = ContentAlignment.MiddleLeft;
-        btnDangXuat.Padding = new Padding(12, 0, 0, 0);
+        btnDangXuat.Padding = new Padding(12, 0, 10, 0);
+        btnDangXuat.UseMnemonic = false;
         btnDangXuat.Click += btnDangXuat_Click;
 
         // pnlTopBar
         pnlTopBar.BackColor = Color.White;
-        pnlTopBar.Controls.Add(lblClock);
         pnlTopBar.Controls.Add(lblPageTitle);
+        pnlTopBar.Controls.Add(pnlTopRight);
         pnlTopBar.Dock = DockStyle.Top;
         pnlTopBar.Height = 56;
         pnlTopBar.Padding = new Padding(20, 0, 20, 0);
 
+        // pnlTopRight
+        pnlTopRight.BackColor = Color.Transparent;
+        pnlTopRight.Controls.Add(btnToggleTheme);
+        pnlTopRight.Controls.Add(lblClock);
+        pnlTopRight.Dock = DockStyle.Right;
+        pnlTopRight.Width = 316;
+
         // lblPageTitle
-        lblPageTitle.AutoSize = true;
+        lblPageTitle.AutoEllipsis = true;
+        lblPageTitle.AutoSize = false;
+        lblPageTitle.Dock = DockStyle.Fill;
         lblPageTitle.Font = new Font("Segoe UI Semibold", 13.5F, FontStyle.Bold);
         lblPageTitle.ForeColor = Color.FromArgb(15, 23, 42);
-        lblPageTitle.Location = new Point(20, 14);
         lblPageTitle.Text = "TỔNG QUAN HỆ THỐNG";
+        lblPageTitle.TextAlign = ContentAlignment.MiddleLeft;
+
+        // btnToggleTheme
+        btnToggleTheme.Location = new Point(0, 12);
+        btnToggleTheme.Size = new Size(134, 32);
+        btnToggleTheme.TabStop = false;
+        btnToggleTheme.Text = "🌙  Nền tối";
+        btnToggleTheme.Click += btnToggleTheme_Click;
 
         // lblClock
-        lblClock.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         lblClock.Font = new Font("Segoe UI", 9.5F);
         lblClock.ForeColor = Color.FromArgb(100, 116, 139);
-        lblClock.Location = new Point(710, 18);
-        lblClock.Size = new Size(280, 22);
+        lblClock.Location = new Point(144, 17);
+        lblClock.Size = new Size(172, 22);
         lblClock.Text = "01/01/2026 00:00:00";
         lblClock.TextAlign = ContentAlignment.MiddleRight;
 
@@ -158,8 +178,8 @@ partial class frmMain
         pnlSidebarBottom.ResumeLayout(false);
         pnlBrand.ResumeLayout(false);
         pnlBrand.PerformLayout();
+        pnlTopRight.ResumeLayout(false);
         pnlTopBar.ResumeLayout(false);
-        pnlTopBar.PerformLayout();
         ResumeLayout(false);
     }
 
@@ -173,7 +193,9 @@ partial class frmMain
     private Label lblCurrentUser = null!;
     private Label lblCurrentRole = null!;
     private Panel pnlTopBar = null!;
+    private Panel pnlTopRight = null!;
     private Label lblPageTitle = null!;
+    private Button btnToggleTheme = null!;
     private Label lblClock = null!;
     private Panel pnlContent = null!;
     private System.Windows.Forms.Timer tmrClock = null!;

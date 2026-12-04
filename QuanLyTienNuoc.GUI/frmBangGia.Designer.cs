@@ -31,12 +31,15 @@ partial class frmBangGia
         btnSoanMoi = new Button();
         btnTaoBangGia = new Button();
         pnlBangGiaList = new Panel();
+        pnlBangGiaHeader = new Panel();
+        flpBangGiaActions = new FlowLayoutPanel();
         lblDsBangGia = new Label();
         btnXoaBangGia = new Button();
         btnKichHoat = new Button();
         dgvBangGia = new DataGridView();
         pnlBottom = new Panel();
         pnlBottomHeader = new Panel();
+        pnlBottomAction = new Panel();
         lblChiTietTitle = new Label();
         lblGhiChuSuaGia = new Label();
         btnLuuDonGia = new Button();
@@ -46,9 +49,12 @@ partial class frmBangGia
         ((System.ComponentModel.ISupportInitialize)nudTyLeVAT).BeginInit();
         ((System.ComponentModel.ISupportInitialize)nudTyLeBVMT).BeginInit();
         pnlBangGiaList.SuspendLayout();
+        pnlBangGiaHeader.SuspendLayout();
+        flpBangGiaActions.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvBangGia).BeginInit();
         pnlBottom.SuspendLayout();
         pnlBottomHeader.SuspendLayout();
+        pnlBottomAction.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvChiTietBac).BeginInit();
         SuspendLayout();
 
@@ -166,30 +172,46 @@ partial class frmBangGia
         // pnlBangGiaList
         pnlBangGiaList.BackColor = Color.White;
         pnlBangGiaList.Controls.Add(dgvBangGia);
-        pnlBangGiaList.Controls.Add(btnXoaBangGia);
-        pnlBangGiaList.Controls.Add(btnKichHoat);
-        pnlBangGiaList.Controls.Add(lblDsBangGia);
+        pnlBangGiaList.Controls.Add(pnlBangGiaHeader);
         pnlBangGiaList.Dock = DockStyle.Fill;
-        pnlBangGiaList.Padding = new Padding(10, 42, 10, 10);
+        pnlBangGiaList.Padding = new Padding(10, 6, 10, 10);
+
+        // pnlBangGiaHeader
+        pnlBangGiaHeader.BackColor = Color.Transparent;
+        pnlBangGiaHeader.Controls.Add(lblDsBangGia);
+        pnlBangGiaHeader.Controls.Add(flpBangGiaActions);
+        pnlBangGiaHeader.Dock = DockStyle.Top;
+        pnlBangGiaHeader.Height = 42;
+
+        // flpBangGiaActions
+        flpBangGiaActions.AutoSize = true;
+        flpBangGiaActions.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        flpBangGiaActions.BackColor = Color.Transparent;
+        flpBangGiaActions.Controls.Add(btnXoaBangGia);
+        flpBangGiaActions.Controls.Add(btnKichHoat);
+        flpBangGiaActions.Dock = DockStyle.Right;
+        flpBangGiaActions.FlowDirection = FlowDirection.LeftToRight;
+        flpBangGiaActions.Padding = new Padding(8, 4, 0, 6);
+        flpBangGiaActions.WrapContents = false;
 
         // lblDsBangGia
-        lblDsBangGia.AutoSize = true;
+        lblDsBangGia.AutoEllipsis = true;
+        lblDsBangGia.AutoSize = false;
+        lblDsBangGia.Dock = DockStyle.Fill;
         lblDsBangGia.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
         lblDsBangGia.ForeColor = Color.FromArgb(15, 23, 42);
-        lblDsBangGia.Location = new Point(12, 11);
         lblDsBangGia.Text = "DANH SÁCH BIỂU GIÁ NƯỚC";
+        lblDsBangGia.TextAlign = ContentAlignment.MiddleLeft;
 
         // btnXoaBangGia
-        btnXoaBangGia.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnXoaBangGia.Location = new Point(268, 7);
-        btnXoaBangGia.Size = new Size(138, 30);
+        btnXoaBangGia.Margin = new Padding(0, 0, 8, 0);
+        btnXoaBangGia.Size = new Size(148, 30);
         btnXoaBangGia.Text = "🗑 Xóa bảng giá";
         btnXoaBangGia.Click += btnXoaBangGia_Click;
 
         // btnKichHoat
-        btnKichHoat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnKichHoat.Location = new Point(414, 7);
-        btnKichHoat.Size = new Size(190, 30);
+        btnKichHoat.Margin = new Padding(0);
+        btnKichHoat.Size = new Size(192, 30);
         btnKichHoat.Text = "✓ Kích hoạt áp dụng";
         btnKichHoat.Click += btnKichHoat_Click;
 
@@ -206,30 +228,40 @@ partial class frmBangGia
 
         // pnlBottomHeader
         pnlBottomHeader.BackColor = Color.White;
-        pnlBottomHeader.Controls.Add(btnLuuDonGia);
         pnlBottomHeader.Controls.Add(lblGhiChuSuaGia);
         pnlBottomHeader.Controls.Add(lblChiTietTitle);
+        pnlBottomHeader.Controls.Add(pnlBottomAction);
         pnlBottomHeader.Dock = DockStyle.Top;
         pnlBottomHeader.Height = 48;
+        pnlBottomHeader.Padding = new Padding(12, 0, 12, 0);
+
+        // pnlBottomAction
+        pnlBottomAction.BackColor = Color.Transparent;
+        pnlBottomAction.Controls.Add(btnLuuDonGia);
+        pnlBottomAction.Dock = DockStyle.Right;
+        pnlBottomAction.Padding = new Padding(8, 8, 0, 8);
+        pnlBottomAction.Width = 208;
 
         // lblChiTietTitle
         lblChiTietTitle.AutoSize = true;
+        lblChiTietTitle.Dock = DockStyle.Left;
         lblChiTietTitle.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
         lblChiTietTitle.ForeColor = Color.FromArgb(30, 58, 138);
-        lblChiTietTitle.Location = new Point(12, 13);
         lblChiTietTitle.Text = "CHI TIẾT BẬC THANG & ĐƠN GIÁ (VNĐ/m³)";
+        lblChiTietTitle.TextAlign = ContentAlignment.MiddleLeft;
 
         // lblGhiChuSuaGia
-        lblGhiChuSuaGia.AutoSize = true;
+        lblGhiChuSuaGia.AutoEllipsis = true;
+        lblGhiChuSuaGia.AutoSize = false;
+        lblGhiChuSuaGia.Dock = DockStyle.Fill;
         lblGhiChuSuaGia.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
         lblGhiChuSuaGia.ForeColor = Color.FromArgb(100, 116, 139);
-        lblGhiChuSuaGia.Location = new Point(345, 15);
+        lblGhiChuSuaGia.Padding = new Padding(12, 0, 12, 0);
         lblGhiChuSuaGia.Text = "(Nhấp đúp cột Đơn giá để chỉnh sửa)";
+        lblGhiChuSuaGia.TextAlign = ContentAlignment.MiddleLeft;
 
         // btnLuuDonGia
-        btnLuuDonGia.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnLuuDonGia.Location = new Point(825, 8);
-        btnLuuDonGia.Size = new Size(195, 32);
+        btnLuuDonGia.Dock = DockStyle.Fill;
         btnLuuDonGia.Text = "💾 Lưu cập nhật Đơn giá";
         btnLuuDonGia.Click += btnLuuDonGia_Click;
 
@@ -251,10 +283,13 @@ partial class frmBangGia
         grpTaoMoi.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)nudTyLeVAT).EndInit();
         ((System.ComponentModel.ISupportInitialize)nudTyLeBVMT).EndInit();
+        flpBangGiaActions.ResumeLayout(false);
+        flpBangGiaActions.PerformLayout();
+        pnlBangGiaHeader.ResumeLayout(false);
         pnlBangGiaList.ResumeLayout(false);
-        pnlBangGiaList.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)dgvBangGia).EndInit();
         pnlBottom.ResumeLayout(false);
+        pnlBottomAction.ResumeLayout(false);
         pnlBottomHeader.ResumeLayout(false);
         pnlBottomHeader.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)dgvChiTietBac).EndInit();
@@ -277,12 +312,15 @@ partial class frmBangGia
     private Button btnSoanMoi;
     private Button btnTaoBangGia;
     private Panel pnlBangGiaList;
+    private Panel pnlBangGiaHeader;
+    private FlowLayoutPanel flpBangGiaActions;
     private Label lblDsBangGia;
     private Button btnXoaBangGia;
     private Button btnKichHoat;
     private DataGridView dgvBangGia;
     private Panel pnlBottom;
     private Panel pnlBottomHeader;
+    private Panel pnlBottomAction;
     private Label lblChiTietTitle;
     private Label lblGhiChuSuaGia;
     private Button btnLuuDonGia;

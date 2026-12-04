@@ -111,6 +111,7 @@ public partial class frmChiTietHoaDon : Form
                 $"TỔNG CỘNG THANH TOÁN: {hd.TongTien:N0} VNĐ";
 
             lblBangChu.Text = $"Số tiền bằng chữ: {SoTienBangChuHelper.DocSoTien(hd.TongTien)}";
+            ThemeManager.ApplyTheme(this);
         }
         catch (Exception ex)
         {
